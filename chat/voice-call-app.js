@@ -428,7 +428,7 @@ if (boot && document.getElementById('nxv-app')) boot.remove();
   }
 
   function inviteUrl() {
-    var url = new URL('/UBG/chat/voice-call.html', window.location.origin);
+    var url = new URL('/chat/voice-call.html', window.location.origin);
     if (callMode === 'private' && privateCode) url.searchParams.set('code', privateCode);
     else if (room) url.searchParams.set('room', room);
     if (server !== PROD_SERVER) url.searchParams.set('server', server);
@@ -1133,8 +1133,8 @@ if (boot && document.getElementById('nxv-app')) boot.remove();
         ? message.message
         : 'Calls are not available right now. Please try again in a minute.';
       var denyLink = null;
-      if (denyReason === 'login') denyLink = { label: 'Sign in', href: '/UBG/Login/sign-in.html' };
-      else if (denyReason === 'user_limit' || denyReason === 'site_limit') denyLink = { label: 'See plans', href: '/UBG/premium/' };
+      if (denyReason === 'login') denyLink = { label: 'Sign in', href: '/Login/sign-in.html' };
+      else if (denyReason === 'user_limit' || denyReason === 'site_limit') denyLink = { label: 'See plans', href: '/premium/' };
       fatal(denyText, denyLink);
       return;
     }
@@ -1536,7 +1536,7 @@ if (boot && document.getElementById('nxv-app')) boot.remove();
   async function join(withVideo, codeOverride) {
     if (state.joined || state.connecting) return;
     if (!sessionToken()) {
-      showJoinError('Sign in to join calls.', { label: 'Sign in', href: '/UBG/Login/sign-in.html' });
+      showJoinError('Sign in to join calls.', { label: 'Sign in', href: '/Login/sign-in.html' });
       return;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {

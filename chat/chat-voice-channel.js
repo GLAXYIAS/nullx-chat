@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var VOICE_PAGE = '/UBG/chat/voice-call.html';
+  var VOICE_PAGE = '/chat/voice-call.html';
   var ROOM_RE = /^[a-z0-9][a-z0-9-]{5,63}$/;
 
   /* A chat link can carry ?voice=<room>. Keep it for this page, so # voice
@@ -52,7 +52,7 @@
     if (window.__nxvPanelLoading) return;
     window.__nxvPanelLoading = true;
     var script = document.createElement('script');
-    script.src = '/UBG/JS/site-voice-calls.js';
+    script.src = '/JS/site-voice-calls.js?v=20261224root1';
     script.async = true;
     script.onload = function () {
       window.__nxvPanelLoading = false;

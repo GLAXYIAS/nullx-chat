@@ -186,7 +186,7 @@ async function tursoJson(path, options = {}) {
   return { res, data };
 }
 
-const DEFAULT_PFP = "https://glaeesas.github.io/UBG/imgs/default-avatar.png";
+const DEFAULT_PFP = "https://glaxyias.github.io/imgs/default-avatar.png";
 let allUsers = [];
 
 // --- ESCALATING SPAM COOLDOWN ---
@@ -291,7 +291,7 @@ const MOD_SIGNATURE_KEY = 'nullchat_mod_signature';
 const CHAT_FETCH_LIMIT = 500;
 const CHAT_RENDER_LIMIT = 120;
 const CHAT_RENDER_STEP = 120;
-const NOTIF_ICON = 'https://glaeesas.github.io/UBG/imgs/default-profile-picture.jpeg';
+const NOTIF_ICON = 'https://glaxyias.github.io/imgs/default-profile-picture.jpeg';
 
 const VAPID_PUBLIC_KEY = 'BIwwvnF9JUMYs-q5qeCj8CHrXqtwBOjcC0WtvWtDMu_XniMQOlFIq-09hZmdnYCvQS7fnjC0dhC-em9UNrd3WWw';
 const PUSH_SUB_KEY = 'nullchat_push_subscription';
@@ -331,7 +331,7 @@ function savePushUsername(username) {
 async function ensureServiceWorker() {
     if (!('serviceWorker' in navigator)) return null;
     try {
-        const reg = await navigator.serviceWorker.register('./push-notification-worker.js?v=20261208instant3', { scope: './' });
+        const reg = await navigator.serviceWorker.register('./push-notification-worker.js?v=20261224root1', { scope: './' });
         await navigator.serviceWorker.ready;
         return reg;
     } catch (e) {
