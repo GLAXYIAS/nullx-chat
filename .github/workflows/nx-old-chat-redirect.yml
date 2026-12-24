@@ -1,0 +1,60 @@
+name: Send old chat links to the root link
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Add the old-link redirect to the chat pages
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import pathlib, sys
+          MARK = 'data-nx-old-link-redirect'
+          SNIP = '<script ' + MARK + '="1">(function(){var p=location.pathname||"";if(p.indexOf("/UBG/")===0){location.replace("https://glaxyias.github.io"+p.slice(4)+location.search+location.hash);}})();</script>'
+          files = ['chat/chat-room.html', 'chat/voice-call.html', 'chat/push-notification-test.html']
+          changed = 0
+          for f in files:
+              p = pathlib.Path(f)
+              t = p.read_text(encoding='utf-8')
+              if MARK in t:
+                  print('already there:', f)
+                  continue
+              i = t.find('<head>')
+              if i < 0:
+                  print('no head tag:', f)
+                  sys.exit(1)
+              t = t[:i + 6] + SNIP + t[i + 6:]
+              p.write_text(t, encoding='utf-8')
+              changed += 1
+              print('updated:', f)
+          print('changed files:', changed)
+          PYEOF
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          echo "staged files: $(git diff --cached --name-only | wc -l)"
+          git commit -q -m "Send old /UBG/ chat links to the root link right away"
+          git push origin HEAD:main
+
+      - name: Remove the helper workflow
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/nx-old-chat-redirect.yml
+          git commit -q -m "Remove the temporary old chat link redirect helper"
+          git push origin HEAD:main
+          git log --oneline -3
