@@ -202,7 +202,7 @@
     var which = input.id === 'pm-attach-image-input' ? 'pm' : 'main';
     if (type.indexOf('audio/') !== 0 && type.indexOf('video/') !== 0) {
       // An image replaces any audio/video that was waiting. Leave the file
-      // input alone: chat-app.js still needs it to read the image.
+      // input alone: group-app.js still needs it to read the image.
       var p = parts(which);
       staged[which] = null;
       if (p.bar) { p.bar.dataset.nxMedia = ''; p.bar.classList.add('hidden'); }
@@ -211,7 +211,7 @@
       return;
     }
     e.preventDefault();
-    // chat-app.js would reject anything that is not an image.
+    // group-app.js would reject anything that is not an image.
     e.stopImmediatePropagation();
     stage(which, file);
   }, true);

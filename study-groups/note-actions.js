@@ -1,5 +1,5 @@
 /* ============================================================================
-   chat-message-actions.js — message actions, @mentions and admin tools for Null-X chat
+   note-actions.js — message actions, @mentions and admin tools for Null-X chat
    ----------------------------------------------------------------------------
    Adds, without touching the rest of the chat engine:
      • per-message menu (⋯ button or right-click):
@@ -411,8 +411,8 @@
         openMenu(wrapper, x, y);
     };
 
-    // Right-click anywhere on a message opens the same menu (chat-app.js used to
-    // point this at a menu element that never existed in chat-room.html).
+    // Right-click anywhere on a message opens the same menu (group-app.js used to
+    // point this at a menu element that never existed in group-room.html).
     window.openMessageMenu = function (event, messageId) {
         var el = event && event.target ? event.target.closest('.message-wrapper') : null;
         if (el) { window.nxMessageMenu(event, el); return; }
@@ -774,7 +774,7 @@
                     avatar.setAttribute('aria-hidden', 'true');
                 } else {
                     avatar = document.createElement('img');
-                    avatar.src = u.pfp_url || 'https://glaxyias.github.io/imgs/default-avatar.png';
+                    avatar.src = u.pfp_url || 'https://glaxyias.github.io/pictures/student-avatar.png';
                     avatar.alt = '';
                 }
                 var name = document.createElement('span');
@@ -964,11 +964,11 @@
                 var existing = text.match(/^\[\[REPLY:[^\]]*\]\]\s*/);
                 var visible = existing ? text.slice(existing[0].length) : text;
                 var limit = input.maxLength && input.maxLength > 0 ? input.maxLength : 1200;
-                // Let chat-app.js show its own "too long" message with the reply
+                // Let group-app.js show its own "too long" message with the reply
                 // bar still open, so the quote is not lost.
                 if (visible.length > limit) return;
                 if (text) {
-                    // chat-app.js reads input.value right after this; the marker rides
+                    // group-app.js reads input.value right after this; the marker rides
                     // along with the text and gets rendered as the quote header.
                     input.value = replyMarker() + visible;
                 }
@@ -1088,7 +1088,7 @@
         bindGlobals();
         if (!usersCache.length) loadUsers();
 
-        // chat-app.js starts rendering before this file exists, so the very first
+        // group-app.js starts rendering before this file exists, so the very first
         // batch would show raw [[REPLY:…]] markers. Once its engine is up, force
         // one re-render through nxRenderMessageBody.
         var tries = 0;

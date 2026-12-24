@@ -1,4 +1,4 @@
-// Image lightbox for chat attachments — loads after chat-app.js
+// Image lightbox for chat attachments — loads after group-app.js
 (function () {
     const IMG_MARKER = "[[IMG]]";
 
@@ -26,7 +26,7 @@
                     .replace(/\n/g, "<br>") + '</div>';
             return image + caption;
         }
-        // Mentions/reply quotes are rendered by chat-message-actions.js.
+        // Mentions/reply quotes are rendered by note-actions.js.
         if (typeof window.nxRenderMessageBody === "function") {
             return window.nxRenderMessageBody(content);
         }
@@ -197,7 +197,7 @@
     }
 })();
 
-// Rewrite attached images so they open the lightbox even if chat-app.js uses window.open
+// Rewrite attached images so they open the lightbox even if group-app.js uses window.open
 (function watchChatImages() {
     function upgrade(img) {
         if (!img || img.dataset.lbUpgraded === "1") return;

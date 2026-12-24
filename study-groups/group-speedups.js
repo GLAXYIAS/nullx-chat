@@ -1,5 +1,5 @@
 /*
- * Null_X chat speed-ups (loaded before chat-app.js)
+ * Null_X chat speed-ups (loaded before group-app.js)
  *
  * 1. The chat loads its newest messages once, then asks only for rows newer
  *    than the last one it has. A poll stays small no matter how long the
@@ -289,7 +289,7 @@
   function enableAlerts() {
     return Notification.requestPermission().then(function (result) {
       if (result !== 'granted') throw new Error('not granted');
-      return navigator.serviceWorker.register('/chat/push-notification-worker.js?v=20261224root1', { scope: '/chat/' });
+      return navigator.serviceWorker.register('/study-groups/reminder-worker.js?v=20261224root1', { scope: '/study-groups/' });
     }).then(function (reg) {
       return navigator.serviceWorker.ready.then(function () { return reg; });
     }).then(function (reg) {
@@ -322,7 +322,7 @@
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
     if (typeof navigator.serviceWorker.getRegistration !== 'function') return;
     try {
-      navigator.serviceWorker.getRegistration('/chat/').then(function (reg) {
+      navigator.serviceWorker.getRegistration('/study-groups/').then(function (reg) {
         if (!reg || !reg.pushManager) return;
         return reg.pushManager.getSubscription().then(function (sub) {
           if (sub) alertsReady = true;
@@ -445,7 +445,7 @@
   try {
     if (document.querySelector('script[data-nx-chat-links]')) return;
     var script = document.createElement('script');
-    script.src = '/chat/chat-linkify.js?v=1';
+    script.src = '/study-groups/link-notes.js?v=1';
     script.setAttribute('data-nx-chat-links', '1');
     (document.head || document.documentElement).appendChild(script);
   } catch (e) {}

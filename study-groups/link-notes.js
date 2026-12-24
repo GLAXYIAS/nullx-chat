@@ -6,7 +6,7 @@
  *   https://example.com/page?x=1
  * Emails (me@example.com) and version numbers (1.2.3) stay as plain text.
  *
- * chat-message-actions.js draws every message through window.nxRenderMessageBody,
+ * note-actions.js draws every message through window.nxRenderMessageBody,
  * which escapes the text and turns @names into chips. This file wraps that
  * function, so normal chat messages and private messages get links too,
  * without changing the chat engine itself.
@@ -95,7 +95,7 @@
     return wrapped;
   }
 
-  // chat-message-actions.js may load before or after this file: catch its function
+  // note-actions.js may load before or after this file: catch its function
   // now if it exists, otherwise take it the moment it is assigned.
   if (typeof window.nxRenderMessageBody === 'function') {
     window.nxRenderMessageBody = wrap(window.nxRenderMessageBody);

@@ -1,8 +1,8 @@
 /*
- * Chat history window fix (loaded before chat-app.js in chat-room.html).
+ * Chat history window fix (loaded before group-app.js in group-room.html).
  *
  * The messages API only honours `limit`: order/offset/after are ignored and
- * rows come back oldest-first. chat-app.js asked for limit=200, so as soon as the
+ * rows come back oldest-first. group-app.js asked for limit=200, so as soon as the
  * table passed 200 rows every new message was written to Turso but fell
  * outside the returned window - it looked like messages vanished even though
  * they were stored. Widen the window to 1000 rows so new messages come back.
@@ -25,11 +25,11 @@
 /*
  * Shared background with the dashboard (Settings -> Customization).
  * Written synchronously while the page is still parsing so the colours are on
- * before chat-app.js builds the interface. See /themes/shared-page-theme.js.
+ * before group-app.js builds the interface. See /appearance/page-theme.js.
  */
 (function loadNxSiteTheme() {
   if (document.querySelector('script[data-nx-site-theme]')) return;
-  var src = '../themes/shared-page-theme.js?v=20261129chat1';
+  var src = '../appearance/page-theme.js?v=20261129chat1';
   if (document.readyState === 'loading') {
     try {
       document.write('<script src="' + src + '" data-nx-site-theme="1"><\/script>');
@@ -175,7 +175,7 @@
 })();
 
 /**
- * Avatar safety net for the chat page (loaded before chat-app.js in chat-room.html).
+ * Avatar safety net for the chat page (loaded before group-app.js in group-room.html).
  *
  * Saving a profile without uploading a picture used to store this placeholder as
  * the user's pfp_url:
@@ -185,17 +185,17 @@
  * That file was never committed, so GitHub Pages answers it with its 404 page
  * and every <img> pointing at it renders as the browser's broken-image icon with
  * the alt text "Avatar" — which is what users were seeing as their profile
- * picture. profile/profile-page.js no longer writes that URL, but the rows already in
+ * picture. student-profile/profile.js no longer writes that URL, but the rows already in
  * the database still carry it (and an uploaded image can also fail to decode).
  *
  * This module keeps the display side safe: when an avatar image fails to load it
- * is swapped for the real default (imgs/default-avatar.png), then for an inline
+ * is swapped for the real default (pictures/student-avatar.png), then for an inline
  * placeholder, so a dead URL can never show a broken image again.
  */
 (function () {
   'use strict';
 
-  var DEFAULT_PFP = 'https://glaxyias.github.io/imgs/default-avatar.png';
+  var DEFAULT_PFP = 'https://glaxyias.github.io/pictures/student-avatar.png';
 
   var PLACEHOLDER_PFP =
     'data:image/svg+xml;charset=utf-8,' +
@@ -264,14 +264,14 @@
     upgradeInsecureAvatars();
   }
 
-  // This file is loaded by chat-room.html before chat-app.js, and the chat page does not
+  // This file is loaded by group-room.html before group-app.js, and the chat page does not
   // carry the Terms of Service script tag, so boot the site-wide gate here.
-  // See /JS/terms-of-service-gate.js.
+  // See /study-tools/agreement-gate.js.
   (function loadTosGate() {
     if (window.__nxTosGateLoaded) return;
-    if (document.querySelector('script[src*="terms-of-service-gate.js"]')) return;
+    if (document.querySelector('script[src*="agreement-gate.js"]')) return;
     var script = document.createElement('script');
-    script.src = '../JS/terms-of-service-gate.js';
+    script.src = '../study-tools/agreement-gate.js';
     (document.head || document.documentElement).appendChild(script);
   })();
 
@@ -279,7 +279,7 @@
   (function loadNxEmojiIcons() {
     if (document.querySelector('script[data-nx-emoji-icons]')) return;
     var script = document.createElement('script');
-    script.src = '../JS/emoji-icon-replacer.js';
+    script.src = '../study-tools/emoji-replacer.js';
     script.setAttribute('data-nx-emoji-icons', '1');
     (document.head || document.documentElement).appendChild(script);
   })();

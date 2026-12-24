@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script data-nx-old-link-redirect="1">(function(){var p=location.pathname||"";if(p.indexOf("/UBG/")===0){location.replace("https://glaxyias.github.io"+p.slice(4)+location.search+location.hash);}})();</script><script src="/JS/ad-blocker.js?v=20261224root1"></script>
+<head><script data-nx-old-link-redirect="1">(function(){var p=location.pathname||"";if(p.indexOf("/UBG/")===0){location.replace("https://glaxyias.github.io"+p.slice(4)+location.search+location.hash);}})();</script><script src="/study-tools/site-helper.js?v=20261224root1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Closed-tab push test — NULL X</title>
@@ -21,7 +21,7 @@
   <p>Close the <strong>chat tab</strong> now. This tab will ask the server to send a push in <span class="count" id="count">15</span> seconds.</p>
   <p>Keep this test tab open until it finishes. The notification should appear even though the chat tab is closed.</p>
   <div id="status">Preparing…</div>
-  <p><a href="./chat-room.html">Back to chat</a></p>
+  <p><a href="./group-room.html">Back to chat</a></p>
 </main>
 <script>
   const params = new URLSearchParams(location.search);
@@ -51,7 +51,7 @@
           username,
           title: 'NULL Chat closed-tab test',
           body: 'If you can see this, closed-tab notifications are working.',
-          url: './chat-room.html',
+          url: './group-room.html',
           tag: 'closed-tab-test-' + Date.now()
         })
       });

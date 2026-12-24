@@ -1,4 +1,4 @@
-/* chat-image-safety-filter.js
+/* image-filter.js
  * A basic on-device check that hides likely-nude photos in chat.
  *
  * Every chat picture is drawn to a tiny canvas and sampled on the viewer's
@@ -231,7 +231,7 @@
         observer.observe(document.body, { childList: true, subtree: true });
     }
 
-    // chat-app.js loads before this file, so the lightbox is ready to guard now.
+    // group-app.js loads before this file, so the lightbox is ready to guard now.
     guardLightbox();
 
     if (document.readyState === 'loading') {

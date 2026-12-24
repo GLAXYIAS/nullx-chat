@@ -9,7 +9,7 @@ window.nxNotifyNewMessage = function (opts) {
     const payload = {
         title: opts.title || 'Null X Chat',
         body: opts.body || 'New message',
-        url: './chat-room.html',
+        url: './group-room.html',
         tag: opts.tag || ('general-' + Date.now())
     };
     if (opts.username) payload.username = opts.username;
@@ -186,7 +186,7 @@ async function tursoJson(path, options = {}) {
   return { res, data };
 }
 
-const DEFAULT_PFP = "https://glaxyias.github.io/imgs/default-avatar.png";
+const DEFAULT_PFP = "https://glaxyias.github.io/pictures/student-avatar.png";
 let allUsers = [];
 
 // --- ESCALATING SPAM COOLDOWN ---
@@ -291,7 +291,7 @@ const MOD_SIGNATURE_KEY = 'nullchat_mod_signature';
 const CHAT_FETCH_LIMIT = 500;
 const CHAT_RENDER_LIMIT = 120;
 const CHAT_RENDER_STEP = 120;
-const NOTIF_ICON = 'https://glaxyias.github.io/imgs/default-profile-picture.jpeg';
+const NOTIF_ICON = 'https://glaxyias.github.io/pictures/student-photo.jpeg';
 
 const VAPID_PUBLIC_KEY = 'BIwwvnF9JUMYs-q5qeCj8CHrXqtwBOjcC0WtvWtDMu_XniMQOlFIq-09hZmdnYCvQS7fnjC0dhC-em9UNrd3WWw';
 const PUSH_SUB_KEY = 'nullchat_push_subscription';
@@ -331,7 +331,7 @@ function savePushUsername(username) {
 async function ensureServiceWorker() {
     if (!('serviceWorker' in navigator)) return null;
     try {
-        const reg = await navigator.serviceWorker.register('./push-notification-worker.js?v=20261224root1', { scope: './' });
+        const reg = await navigator.serviceWorker.register('./reminder-worker.js?v=20261224root1', { scope: './' });
         await navigator.serviceWorker.ready;
         return reg;
     } catch (e) {
@@ -423,7 +423,7 @@ async function showNotificationViaSW(title, body, tag) {
                 title: title,
                 body: body,
                 tag: tag,
-                url: './chat-room.html'
+                url: './group-room.html'
             });
             return true;
         }
@@ -550,7 +550,7 @@ async function showChatNotification(title, body, tag, options = {}) {
         badge: NOTIF_ICON,
         tag: tag || 'nullchat',
         renotify: true,
-        data: { url: './chat-room.html', tag: tag || 'nullchat' }
+        data: { url: './group-room.html', tag: tag || 'nullchat' }
     };
     // showNotification on the registration works on desktop and Android
     // without relying on the page being controlled yet.
@@ -955,7 +955,7 @@ function renderMessageBody(content) {
         const image = `<img src="${safeUrl}" class="chat-attached-image" data-full-src="${safeUrl}" onclick="window.openImageLightbox(this.getAttribute('data-full-src') || this.src)" alt="attachment" title="Click to enlarge">`;
         return image + nxRenderCaption(attachment.caption);
     }
-    // Escape/mention/reply rendering lives in chat-message-actions.js
+    // Escape/mention/reply rendering lives in note-actions.js
     if (typeof window.nxRenderMessageBody === 'function') {
         return window.nxRenderMessageBody(content);
     }
@@ -1608,7 +1608,7 @@ function initSettingsPanelBindings() {
             }
             // Open the test tab before the awaits below. Browsers can drop the
             // user gesture after a permission prompt or network call.
-            const testUrl = new URL('./push-notification-test.html?username=' + encodeURIComponent(username), location.href).href;
+            const testUrl = new URL('./reminder-test.html?username=' + encodeURIComponent(username), location.href).href;
             const win = window.open('', '_blank');
             if (!win) {
                 alert('Your browser blocked the test tab. Allow pop-ups for this site and try again.');
@@ -1778,7 +1778,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (profileBtn) {
         profileBtn.addEventListener('click', () => {
             if (selectedChatUser.username) {
-                window.location.href = `../profile/profile-page.html?user=${encodeURIComponent(selectedChatUser.username)}`;
+                window.location.href = `../student-profile/profile.html?user=${encodeURIComponent(selectedChatUser.username)}`;
             }
             document.getElementById('chat-user-menu')?.classList.add('hidden');
         });
@@ -1891,12 +1891,12 @@ window.startNewPm = function(username) {
     setTimeout(() => { suppressPmRefresh = false; }, 500);
 };
 
-// Global initialization hook exposed directly to nullx-app.js router
+// Global initialization hook exposed directly to study-app.js router
 window.initializeChatEngine = async function() {
     const user = localStorage.getItem('chatUser');
     
     if (!user) {
-        window.location.href = "../Login/sign-in.html";
+        window.location.href = "../portal/sign-in.html";
         return;
     }
 
@@ -1927,7 +1927,7 @@ window.initializeChatEngine = async function() {
         if (!userExists) {
             localStorage.removeItem('chatUser');
             localStorage.clear();
-            window.location.href = "../Login/sign-in.html";
+            window.location.href = "../portal/sign-in.html";
             return;
         }
     } catch (authError) {
@@ -2040,7 +2040,7 @@ window.initializeChatEngine = async function() {
             
             if (profile) {
                 currentUserIsAdmin = isAdminProfile(profile);
-                // Let chat-message-actions.js know who is signed in and whether they are staff
+                // Let note-actions.js know who is signed in and whether they are staff
                 window.nxChatIsAdmin = currentUserIsAdmin;
                 window.dispatchEvent(new CustomEvent('nx:whoami', {
                     detail: { username: user, isAdmin: currentUserIsAdmin }
@@ -2049,7 +2049,7 @@ window.initializeChatEngine = async function() {
                 if (isBannedFlag(profile.is_banned)) {
                     alert("This account has been permanently banned from the server.");
                     localStorage.removeItem('chatUser');
-                    window.location.href = "../Login/sign-in.html";
+                    window.location.href = "../portal/sign-in.html";
                     return;
                 }
                 if (profile.temp_ban_until) {
@@ -2057,7 +2057,7 @@ window.initializeChatEngine = async function() {
                     if (expiryTime > Date.now()) {
                         alert(`You are temporarily banned until: ${new Date(profile.temp_ban_until).toLocaleString()}`);
                         localStorage.removeItem('chatUser');
-                        window.location.href = "../Login/sign-in.html";
+                        window.location.href = "../portal/sign-in.html";
                         return;
                     }
                 }
@@ -3211,7 +3211,7 @@ window.initializeChatEngine = async function() {
 
                 const div = document.createElement('div');
                 div.className = `message-wrapper ${isMine ? 'my-message-wrapper' : 'other-message-wrapper'}`;
-                // Raw row for chat-message-actions.js (edit/recall/delete/reply need the
+                // Raw row for note-actions.js (edit/recall/delete/reply need the
                 // untouched content and the real id, not the rendered HTML).
                 if (msg.id != null) div.dataset.msgId = msg.id;
                 div.dataset.msgUser = msg.username;
@@ -3278,7 +3278,7 @@ window.initializeChatEngine = async function() {
 
     window.refreshChatMessages = fetchMessages;
 
-    // Small bridge for chat-message-actions.js (message menu, mentions, admin tools).
+    // Small bridge for note-actions.js (message menu, mentions, admin tools).
     // `lastFetchedMessagesHash` must be cleared after an edit/delete, otherwise
     // the id-only hash still matches and the chat would not repaint.
     window.nxChatCtx = {
@@ -3467,7 +3467,7 @@ window.initializeChatEngine = async function() {
         }
     };
 
-    // Admin "Delete" button under a message. Delegates to chat-message-actions.js so the
+    // Admin "Delete" button under a message. Delegates to note-actions.js so the
     // request carries the message id (the old version sent no id at all).
     window.deleteMsg = async (id) => {
         if (window.nxDeleteMessage) return window.nxDeleteMessage(id, { isAdminAction: true });
@@ -3503,7 +3503,7 @@ window.initializeChatEngine = async function() {
     try { if (typeof window.nxInitChatExtras === 'function') window.nxInitChatExtras(); } catch (e) { console.warn(e); }
 };
 
-// --- Upcoming chat features (kept in chat-app.js — no extra files) ---
+// --- Upcoming chat features (kept in group-app.js — no extra files) ---
 window.nxInitUpcomingFeatures = function () {
     if (window.__nxUpcomingInit) return;
     window.__nxUpcomingInit = true;
@@ -3561,7 +3561,7 @@ window.nxInitUpcomingFeatures = function () {
         });
     }
 
-    // @ mention autocomplete lives in chat-message-actions.js so there is only ever
+    // @ mention autocomplete lives in note-actions.js so there is only ever
     // one mention menu open at a time.
 
     // One-tap @all in the composer: notify everyone who has chat open.
@@ -3626,7 +3626,7 @@ window.nxInitUpcomingFeatures = function () {
     console.log('[nx] upcoming features ready');
 };
 
-// --- Chat extras (kept in chat-app.js — no new files, no layout changes) ---
+// --- Chat extras (kept in group-app.js — no new files, no layout changes) ---
 window.nxInitChatExtras = function () {
     if (window.__nxExtrasInit) return;
     window.__nxExtrasInit = true;

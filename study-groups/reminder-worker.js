@@ -133,8 +133,8 @@ async function hasVisibleChatClient() {
   try {
     const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     return clientList.some((c) => (
-      c.url.indexOf('/chat/') !== -1
-      && c.url.indexOf('push-notification-test.html') === -1
+      c.url.indexOf('/study-groups/') !== -1
+      && c.url.indexOf('reminder-test.html') === -1
       && c.visibilityState === 'visible'
     ));
   } catch (e) {
@@ -146,8 +146,8 @@ async function notifyChatClients(data, category) {
   try {
     const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const chat = clientList.filter((c) => (
-      c.url.indexOf('/chat/') !== -1
-      && c.url.indexOf('push-notification-test.html') === -1
+      c.url.indexOf('/study-groups/') !== -1
+      && c.url.indexOf('reminder-test.html') === -1
     ));
     chat.forEach((client) => {
       try {
@@ -163,14 +163,14 @@ async function notifyChatClients(data, category) {
 function showPushNotification(data, category) {
   const tag = data.tag || (category === 'pm' ? 'pm' : 'nullchat');
   const title = data.title || (category === 'mention' ? 'You were mentioned' : 'Null X Chat');
-  const icon = data.icon || 'https://glaxyias.github.io/imgs/default-profile-picture.jpeg';
+  const icon = data.icon || 'https://glaxyias.github.io/pictures/student-photo.jpeg';
   return self.registration.showNotification(title, {
     body: data.body || '',
     icon,
     badge: data.badge || icon,
     tag,
     renotify: true,
-    data: { url: data.url || './chat-room.html', tag, category }
+    data: { url: data.url || './group-room.html', tag, category }
   }).catch((e) => {
     console.warn('showNotification failed', e);
   });
@@ -197,7 +197,7 @@ self.addEventListener('pushsubscriptionchange', (event) => {
 
 self.addEventListener('push', (event) => {
   event.waitUntil((async () => {
-    let data = { title: 'Null X Chat', body: 'New message', tag: 'nullchat', url: './chat-room.html' };
+    let data = { title: 'Null X Chat', body: 'New message', tag: 'nullchat', url: './group-room.html' };
     try {
       if (event.data) {
         const parsed = event.data.json();
@@ -227,10 +227,10 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || './chat-room.html';
+  const url = (event.notification.data && event.notification.data.url) || './group-room.html';
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-      const chatClient = clients.find((c) => c.url.indexOf('/chat/') !== -1 && c.url.indexOf('push-notification-test.html') === -1);
+      const chatClient = clients.find((c) => c.url.indexOf('/study-groups/') !== -1 && c.url.indexOf('reminder-test.html') === -1);
       if (chatClient && 'focus' in chatClient) {
         chatClient.postMessage({ type: 'notification-click', tag: event.notification.tag });
         return chatClient.focus();
@@ -246,11 +246,11 @@ self.addEventListener('message', (event) => {
     event.waitUntil(
       self.registration.showNotification(msg.title || 'Null X Chat', {
         body: msg.body || '',
-        icon: msg.icon || 'https://glaxyias.github.io/imgs/default-profile-picture.jpeg',
-        badge: msg.badge || 'https://glaxyias.github.io/imgs/default-profile-picture.jpeg',
+        icon: msg.icon || 'https://glaxyias.github.io/pictures/student-photo.jpeg',
+        badge: msg.badge || 'https://glaxyias.github.io/pictures/student-photo.jpeg',
         tag: msg.tag || 'nullchat',
         renotify: true,
-        data: { url: msg.url || './chat-room.html', tag: msg.tag || 'nullchat' }
+        data: { url: msg.url || './group-room.html', tag: msg.tag || 'nullchat' }
       })
     );
   }

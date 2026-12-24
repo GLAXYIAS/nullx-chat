@@ -5,7 +5,7 @@
  * request carries a pass that it gives out at sign-in. The site never asked
  * for one, so the PM panel stayed empty for everybody.
  *
- * BAN/account-guard.js already knows how to attach a pass stored under `nx_token`, it
+ * student-services/student-check.js already knows how to attach a pass stored under `nx_token`, it
  * was just never filled in. This file fills that key in at sign-in and renews
  * it in the background, and also adds the header itself as a safety net. If
  * there is no pass at all, the PM panel shows a short "sign in again" note
@@ -56,7 +56,7 @@
     if (!data || !data.token) return '';
     try {
       localStorage.setItem(TOKEN_KEY, data.token);
-      // The site's own helper (BAN/account-guard.js) reads this one.
+      // The site's own helper (student-services/student-check.js) reads this one.
       localStorage.setItem(SITE_TOKEN_KEY, data.token);
       localStorage.setItem(EXP_KEY, String(expFromToken(data.token)));
       if (data.user && data.user.username) localStorage.setItem(USER_KEY, data.user.username);
@@ -162,7 +162,7 @@
     var box = document.createElement('div');
     box.id = 'nx-pm-signin';
     box.className = 'nx-pm-signin';
-    box.innerHTML = 'Your messages need a fresh sign-in. <a href="/Login/sign-in.html">Sign in again</a> and they will load.';
+    box.innerHTML = 'Your messages need a fresh sign-in. <a href="/portal/sign-in.html">Sign in again</a> and they will load.';
     if (layout && layout.parentElement) layout.parentElement.insertBefore(box, layout);
     else host.insertBefore(box, host.firstChild);
   }

@@ -1,18 +1,18 @@
 /*
- * Voice and video call screen, used by /chat/voice-call.html.
+ * Voice and video call screen, used by /study-groups/group-call.html.
  *
  * Started on 2026-12-03 from the call server's own copy of this file
- * (https://nx-voice-room.jlsniperelite4.workers.dev/chat/voice-call-app.js, v20261202vc3)
+ * (https://nx-voice-room.jlsniperelite4.workers.dev/study-groups/group-call-app.js, v20261202vc3)
  * so the page loads its screen from this site instead of another origin. The
  * call server is still used, but only for the connection messages
  * (wss://nx-voice-room.jlsniperelite4.workers.dev). This copy is now maintained
  * here: it adds private calls, where a share code is turned into the room name
  * so only people who have the code can find the room, plus the invite dialog.
  *
- * The screen markup lives in /chat/voice-call.html; this file only runs it. It must
+ * The screen markup lives in /study-groups/group-call.html; this file only runs it. It must
  * be loaded at the end of the page, never in <head>.
  */
-/* A page cached before the screen moved into voice-call.html asks for this newer
+/* A page cached before the screen moved into group-call.html asks for this newer
    script, which no longer builds the screen. Reload once with a fresh page
    address (keeping the share code) instead of showing a blank call. */
 var NXV_SCREEN_VERSION = '20261203vc12';
@@ -323,7 +323,7 @@ if (boot && document.getElementById('nxv-app')) boot.remove();
     try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
   }
 
-  /* The sign-in pass saved by account-sign-in.js. The call server checks it before
+  /* The sign-in pass saved by account-gate.js. The call server checks it before
      a call socket opens, so the plan and monthly call time can be checked. */
   function sessionToken() {
     try { return localStorage.getItem('nx_token') || localStorage.getItem('nxChatToken') || ''; } catch (e) { return ''; }
@@ -428,7 +428,7 @@ if (boot && document.getElementById('nxv-app')) boot.remove();
   }
 
   function inviteUrl() {
-    var url = new URL('/chat/voice-call.html', window.location.origin);
+    var url = new URL('/study-groups/group-call.html', window.location.origin);
     if (callMode === 'private' && privateCode) url.searchParams.set('code', privateCode);
     else if (room) url.searchParams.set('room', room);
     if (server !== PROD_SERVER) url.searchParams.set('server', server);
@@ -1133,8 +1133,8 @@ if (boot && document.getElementById('nxv-app')) boot.remove();
         ? message.message
         : 'Calls are not available right now. Please try again in a minute.';
       var denyLink = null;
-      if (denyReason === 'login') denyLink = { label: 'Sign in', href: '/Login/sign-in.html' };
-      else if (denyReason === 'user_limit' || denyReason === 'site_limit') denyLink = { label: 'See plans', href: '/premium/' };
+      if (denyReason === 'login') denyLink = { label: 'Sign in', href: '/portal/sign-in.html' };
+      else if (denyReason === 'user_limit' || denyReason === 'site_limit') denyLink = { label: 'See plans', href: '/study-plans/' };
       fatal(denyText, denyLink);
       return;
     }
@@ -1536,7 +1536,7 @@ if (boot && document.getElementById('nxv-app')) boot.remove();
   async function join(withVideo, codeOverride) {
     if (state.joined || state.connecting) return;
     if (!sessionToken()) {
-      showJoinError('Sign in to join calls.', { label: 'Sign in', href: '/Login/sign-in.html' });
+      showJoinError('Sign in to join calls.', { label: 'Sign in', href: '/portal/sign-in.html' });
       return;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {

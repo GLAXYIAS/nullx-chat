@@ -1,6 +1,6 @@
 /**
  * PM fix: Cloudflare worker returns {success, messages} and 500s on query filters.
- * chat-app.js expected a raw array and used ?sender_username=&recipient_username=.
+ * group-app.js expected a raw array and used ?sender_username=&recipient_username=.
  * Patch fetch so /private-messages always works for the existing PM code.
  */
 (function () {
@@ -62,7 +62,7 @@
           }
         } catch (e) { /* keep full list */ }
 
-        // chat-app.js does: const rows = await r.json(); if (Array.isArray(rows)) ...
+        // group-app.js does: const rows = await r.json(); if (Array.isArray(rows)) ...
         return new Response(JSON.stringify(out), {
           status: 200,
           headers: { 'Content-Type': 'application/json' }

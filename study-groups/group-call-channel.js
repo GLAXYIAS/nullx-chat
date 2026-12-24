@@ -4,12 +4,12 @@
  * The call itself opens in the site-wide panel on the page the reader is
  * already on, so clicking # voice never replaces the chat. This file only says
  * which room that panel should use; the panel is put on the page by
- * /JS/site-voice-calls.js, which every page loads from /JS/ad-blocker.js.
+ * /study-tools/group-call-widget.js, which every page loads from /study-tools/site-helper.js.
  */
 (function () {
   'use strict';
 
-  var VOICE_PAGE = '/chat/voice-call.html';
+  var VOICE_PAGE = '/study-groups/group-call.html';
   var ROOM_RE = /^[a-z0-9][a-z0-9-]{5,63}$/;
 
   /* A chat link can carry ?voice=<room>. Keep it for this page, so # voice
@@ -52,7 +52,7 @@
     if (window.__nxvPanelLoading) return;
     window.__nxvPanelLoading = true;
     var script = document.createElement('script');
-    script.src = '/JS/site-voice-calls.js?v=20261224root1';
+    script.src = '/study-tools/group-call-widget.js?v=20261224root1';
     script.async = true;
     script.onload = function () {
       window.__nxvPanelLoading = false;
