@@ -759,7 +759,6 @@ function syncNotifSettingsUI() {
 }
 
 function promptEnableNotifications() {
-    if (!CHAT_POPUPS_ON) return;
     if (typeof Notification === 'undefined') return;
 
     if (Notification.permission === 'granted') {
@@ -779,6 +778,9 @@ function promptEnableNotifications() {
     // recoverable from the settings toggles and button.
     const pref = localStorage.getItem(NOTIF_PREF_KEY);
     if (pref === 'granted' || pref === 'denied') return;
+
+    // Popups are off for now; CHAT_POPUPS_ON turns this prompt back on.
+    if (!CHAT_POPUPS_ON) return;
 
     if (document.getElementById('notif-prompt-modal')) return;
 

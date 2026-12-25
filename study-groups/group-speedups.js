@@ -334,6 +334,9 @@
 
   function addAlertBanner() {
     try {
+      /* Alert banner is off for now. Set ALERT_BANNER_ON to true to show it again. */
+      var ALERT_BANNER_ON = false;
+      if (!ALERT_BANNER_ON) return;
       if (typeof Notification === 'undefined' || Notification.permission !== 'default') return;
       if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
       if (localStorage.getItem('nx-alert-banner') === 'off') return;
