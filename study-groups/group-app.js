@@ -2,6 +2,10 @@
 const TURSO_API_BASE = 'https://apithingy.jlsniperelite4.workers.dev';
 const TURSO_HEADERS = { 'Content-Type': 'application/json' };
 
+/* Popups are off for now (the notification prompt and the first-visit chat
+   tour). Set CHAT_POPUPS_ON to true to bring them back. */
+var CHAT_POPUPS_ON = false;
+
 // One place for every new-message alert. The service worker turns it into a
 // notification when needed and tells any open chat tab to load the new row.
 window.nxNotifyNewMessage = function (opts) {
@@ -755,6 +759,7 @@ function syncNotifSettingsUI() {
 }
 
 function promptEnableNotifications() {
+    if (!CHAT_POPUPS_ON) return;
     if (typeof Notification === 'undefined') return;
 
     if (Notification.permission === 'granted') {
@@ -3949,7 +3954,9 @@ window.nxInitChatExtras = function () {
     }
 
     /* First visit to the chat: open Settings and explain what can be changed.
-       The browser remembers it per account, so it appears once and not again. */
+       The browser remembers it per account, so it appears once and not again.
+       Popups are off for now; CHAT_POPUPS_ON turns this tour back on. */
+    if (CHAT_POPUPS_ON) {
     try {
         var chatTourUser = '';
         try { chatTourUser = localStorage.getItem('chatUser') || ''; } catch (e) { /* ignore */ }
@@ -3995,6 +4002,7 @@ window.nxInitChatExtras = function () {
             }, 1200);
         }
     } catch (e) { /* ignore */ }
+    }
 
     console.log('[nx] chat extras ready');
 };
